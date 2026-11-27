@@ -15,6 +15,7 @@ export const talks: Talk[] = [
   {
     title: { en: 'IDOR Workshop', tr: 'IDOR Atölyesi' },
     kind: { en: 'Workshop', tr: 'Atölye' },
+    date: '2026-04',
     organization: { en: 'Yaşar University Cybersecurity Society', tr: 'Yaşar Üniversitesi Siber Güvenlik Topluluğu' },
     topic: {
       en: 'Detection and analysis of IDOR vulnerabilities',

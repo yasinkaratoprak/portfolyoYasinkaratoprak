@@ -24,7 +24,7 @@ export const certifications: Certification[] = [
     name: 'eJPT',
     title: 'eLearnSecurity Junior Penetration Tester (v2)',
     issuer: 'INE Security',
-    issued: undefined,
+    issued: '2026-11',
     verifyUrl: 'https://certs.ine.com/576ed399-4b61-49e6-8e04-3493c91d7d82',
     badge: { src: '/badges/ejpt.webp', width: 118, height: 144 },
     status: 'earned',
