@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+import { homePath, type Lang } from '../i18n/types';
+
+interface Props {
+  lang: Lang;
+  /** True on the home page: section links are plain #anchors. */
+  home?: boolean;
+}
+const { lang, home = false } = Astro.props;
+const t = useTranslations(lang);
+const base = home ? '' : homePath(lang);
+const otherLang: Lang = lang === 'en' ? 'tr' : 'en';
+
+const links = [
+  { id: 'about', label: t('nav.about') },
+  { id: 'projects', label: t('nav.projects') },
+  { id: 'talks', label: t('nav.talks') },
+  { id: 'certifications', label: t('nav.credentials') },
+  { id: 'contact', label: t('nav.contact') },
+];
+const [logoMain, logoDot] = [site.logotype.slice(0, -1), site.logotype.slice(-1)];
+---
+
+<header class="site-nav">
+  <div class="container">
+    <a class="logotype" href={homePath(lang)} aria-label={site.name}>{logoMain}<span>{logoDot}</span></a>
+
+    <nav class="nav-links" aria-label={t('nav.label')} data-section-nav>
+      {links.map((l) => <a href={`${base}#${l.id}`}>{l.label}</a>)}
+      <a href={site.blogUrl} target="_blank" rel="noopener noreferrer">Blog<Icon name="arrow-up-right" size={12} class="ext" /></a>
+    </nav>
+    <a class="lang-switch desktop" href={homePath(otherLang)} hreflang={otherLang} lang={otherLang}
+      aria-label={t('nav.switchLabel')}>{otherLang.toUpperCase()}</a>
+
+    <details class="mobile-menu" data-mobile-menu>
+      <summary>
+        <Icon name="menu" class="icon-open" />
+        <Icon name="close" class="icon-close" />
+        {t('nav.menu')}
+      </summary>
+      <nav class="mobile-panel" aria-label={t('nav.label')} data-section-nav>
+        {links.map((l) => <a href={`${base}#${l.id}`}>{l.label}</a>)}
+        <a href={site.blogUrl} target="_blank" rel="noopener noreferrer">Blog<Icon name="arrow-up-right" size={12} class="ext" /></a>
+        <hr />
+        <a href={homePath(otherLang)} hreflang={otherLang} lang={otherLang}>{t('nav.switch')}</a>
+      </nav>
+    </details>
+  </div>
+</header>

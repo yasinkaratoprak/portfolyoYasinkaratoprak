@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { site, socials } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+import { homePath, type Lang } from '../i18n/types';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const [logoMain, logoDot] = [site.logotype.slice(0, -1), site.logotype.slice(-1)];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="logotype" href={homePath(lang)} aria-label={site.name}>{logoMain}<span>{logoDot}</span></a>
+    <p class="copy">© {year} {site.name}</p>
+    <nav class="footer-links" aria-label={t('footer.social')}>
+      {socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+    </nav>
+    <a class="to-top" href="#top">{t('footer.top')}<Icon name="arrow-up" size={14} /></a>
+  </div>
+</footer>

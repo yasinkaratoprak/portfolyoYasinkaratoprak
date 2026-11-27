@@ -4,8 +4,12 @@
   "observability": {
     "enabled": true
   },
+  // Static site: Astro builds into ./dist, which is served as-is (no Worker script).
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
-    "directory": ".",
+    "directory": "./dist",
     "not_found_handling": "404-page"
   }
 }

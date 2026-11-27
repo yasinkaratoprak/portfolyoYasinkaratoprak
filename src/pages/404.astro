@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base lang="en" title="Page not found — Yasin Karatoprak" noindex>
+  <section class="page">
+    <div class="container">
+      <p class="hero-label">404</p>
+      <h1>Page not found</h1>
+      <p class="lead">The page you are looking for doesn’t exist or has been moved.</p>
+      <p class="lead" lang="tr">Aradığınız sayfa bulunamadı veya taşınmış olabilir.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">Back to home<Icon name="arrow-up-right" /></a>
+        <a class="btn" href="/tr/" lang="tr">Ana sayfa</a>
+      </div>
+    </div>
+  </section>
+</Base>

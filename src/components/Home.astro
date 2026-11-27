@@ -1,0 +1,198 @@
+---
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { site, socials } from '../data/site';
+import { projects } from '../data/projects';
+import { certifications } from '../data/certifications';
+import { talks } from '../data/talks';
+import { useTranslations, formatDate } from '../i18n/ui';
+import { homePath, type Lang } from '../i18n/types';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const earned = certifications.filter((c) => c.status === 'earned');
+const sentUrl = new URL(`${homePath(lang)}?sent=1#contact`, site.url).href;
+const github = socials.find((s) => s.icon === 'github')!;
+const linkedin = socials.find((s) => s.icon === 'linkedin')!;
+---
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-anim">
+    <p class="hero-label">{t('hero.label')}</p>
+    <h1 id="hero-title">{site.name}</h1>
+    <p class="hero-statement">{t('hero.statement')}</p>
+    <p class="hero-intro">{t('hero.intro')}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">{t('hero.cta')}<Icon name="arrow-up-right" /></a>
+      <a class="btn" href={github.href} target="_blank" rel="noopener noreferrer"><Icon name="github" />GitHub</a>
+      <a class="btn" href={linkedin.href} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />LinkedIn</a>
+      <a class="btn" href={site.blogUrl} target="_blank" rel="noopener noreferrer"><Icon name="blog" />Blog</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 SELECTED WORK -->
+<Section id="projects" num="01" label={t('work.label')} title={t('work.title')} intro={t('work.intro')}>
+  <ul class="list">
+    {
+      projects.map((p) => (
+        <li class="reveal">
+          <article class="project-row">
+            <div class="project-id">
+              <h3 class="project-name"><a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a></h3>
+              <span class="mono project-category">{p.category[lang]}</span>
+            </div>
+            <div>
+              <p class="project-desc">{p.description[lang]}</p>
+              <p class="mono project-stack">{p.stack.join(' · ')}</p>
+            </div>
+            <Icon name="arrow-up-right" class="arrow" />
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<!-- 02 CREDENTIALS -->
+<Section id="certifications" num="02" label={t('creds.label')} title={t('creds.title')}>
+  <ul class="list">
+    {
+      earned.map((c) => (
+        <li class="reveal">
+          <article class="cred">
+            {c.badge ? (
+              <img class="cred-badge" src={c.badge.src} width={c.badge.width} height={c.badge.height} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <span class="cred-badge-fallback" aria-hidden="true">{c.name}</span>
+            )}
+            <div>
+              <h3 class="cred-name">
+                {c.name}<span class="sep">—</span><span class="full">{c.title}</span>
+              </h3>
+              <p class="mono cred-meta">
+                <span>{c.issuer}</span>
+                {c.issued && <span>{t('creds.issued')} {formatDate(c.issued, lang)}</span>}
+              </p>
+            </div>
+            {c.verifyUrl && (
+              <a class="text-link cred-verify" href={c.verifyUrl} target="_blank" rel="noopener noreferrer">
+                {t('creds.verify')}<Icon name="arrow-up-right" size={14} class="arrow" />
+              </a>
+            )}
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<!-- 03 TALKS & WORKSHOPS -->
+<Section id="talks" num="03" label={t('talks.label')} title={t('talks.title')}>
+  <ul class="list">
+    {
+      talks.map((talk) => (
+        <li class="reveal">
+          <article class="row">
+            {talk.date ? (
+              <time class="mono row-date" datetime={talk.date}>{formatDate(talk.date, lang)}</time>
+            ) : (
+              <span class="row-date" aria-hidden="true" />
+            )}
+            <div>
+              <h3 class="row-title">
+                {talk.href ? (
+                  <a href={talk.href} target="_blank" rel="noopener noreferrer">{talk.title[lang]}</a>
+                ) : (
+                  talk.title[lang]
+                )}
+              </h3>
+              <p class="row-desc">{talk.topic[lang]}</p>
+              <p class="mono row-meta"><span>{talk.organization[lang]}</span></p>
+              {talk.photo && (
+                <img class="talk-photo" src={talk.photo.src} alt={talk.photo.alt[lang]} width={talk.photo.width} height={talk.photo.height} loading="lazy" decoding="async" />
+              )}
+            </div>
+            <span class="mono talk-kind">{talk.kind[lang]}</span>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<!-- 04 ABOUT -->
+<Section id="about" num="04" label={t('about.label')} title={t('about.title')}>
+  <div class="about-text reveal">
+    <p>{t('about.p1')}</p>
+    <p>{t('about.p2')}</p>
+    <p>{t('about.p3')}</p>
+  </div>
+  <dl class="facts reveal">
+    <div><dt class="mono">{t('about.uni')}</dt><dd>{t('about.uniValue')}</dd></div>
+    <div><dt class="mono">{t('about.focus')}</dt><dd>{t('about.focusValue')}</dd></div>
+    <div><dt class="mono">{t('about.interests')}</dt><dd>{t('about.interestsValue')}</dd></div>
+    <div><dt class="mono">{t('about.creds')}</dt><dd>{earned.map((c) => c.name).join(' · ')}</dd></div>
+  </dl>
+</Section>
+
+<!-- 05 CONTACT -->
+<Section id="contact" num="05" label={t('contact.label')} title={t('contact.title')} intro={t('contact.intro')}>
+  <div class="contact-layout">
+    <div>
+      <p id="form-status" class="form-status" role="status" hidden>{t('form.sent')}</p>
+      <form action={site.contactFormAction} method="POST" class="contact-form">
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value={sentUrl} />
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="form-row">
+          <div class="field">
+            <label for="contact-name">{t('form.name')}</label>
+            <input id="contact-name" class="input" type="text" name="name" required autocomplete="name" placeholder={t('form.namePh')} />
+          </div>
+          <div class="field">
+            <label for="contact-email">{t('form.email')}</label>
+            <input id="contact-email" class="input" type="email" name="email" required autocomplete="email" placeholder={t('form.emailPh')} />
+          </div>
+        </div>
+        <div class="field">
+          <label for="contact-subject">{t('form.subject')}</label>
+          <input id="contact-subject" class="input" type="text" name="_subject" required placeholder={t('form.subjectPh')} />
+        </div>
+        <div class="field">
+          <label for="contact-message">{t('form.message')}</label>
+          <textarea id="contact-message" class="input" name="message" rows="6" required placeholder={t('form.messagePh')}></textarea>
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-primary">{t('form.send')}</button>
+          <p class="form-note">{t('form.note')}</p>
+        </div>
+      </form>
+    </div>
+
+    <div>
+      <p class="mono elsewhere-title">{t('contact.elsewhere')}</p>
+      <ul class="elsewhere">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                <Icon name={s.icon} />
+                <span>
+                  <span class="label">{s.label}</span>
+                  <br />
+                  <span class="handle">{s.handle}</span>
+                </span>
+                <Icon name="arrow-up-right" size={14} class="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Section>
