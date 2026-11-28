@@ -13,6 +13,16 @@ export interface Project {
 /** Projects shown in "Selected work", in display order. */
 export const projects: Project[] = [
   {
+    name: 'Harpoon',
+    category: { en: 'Web pentesting proxy', tr: 'Web pentest proxy’si' },
+    description: {
+      en: 'Local-first intercepting proxy for authorized web testing — intercepts, modifies, replays, and fuzzes HTTP/1.1, HTTP/2, and WebSocket traffic through its own CA.',
+      tr: 'Yetkili web testleri için yerelde çalışan araya giren proxy — HTTP/1.1, HTTP/2 ve WebSocket trafiğini kendi CA’sıyla yakalar, değiştirir, tekrar gönderir ve fuzz’lar.',
+    },
+    stack: ['Java 25', 'JavaFX', 'Netty', 'SQLite'],
+    href: 'https://github.com/yasinkaratoprak/harpoon',
+  },
+  {
     name: 'CsrfPoCEngine',
     category: { en: 'Burp Suite extension', tr: 'Burp Suite eklentisi' },
     description: {
