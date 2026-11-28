@@ -34,31 +34,8 @@ const linkedin = socials.find((s) => s.icon === 'linkedin')!;
   </div>
 </section>
 
-<!-- 01 SELECTED WORK -->
-<Section id="projects" num="01" label={t('work.label')} title={t('work.title')} intro={t('work.intro')}>
-  <ul class="list">
-    {
-      projects.map((p) => (
-        <li class="reveal">
-          <article class="project-row">
-            <div class="project-id">
-              <h3 class="project-name"><a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a></h3>
-              <span class="mono project-category">{p.category[lang]}</span>
-            </div>
-            <div>
-              <p class="project-desc">{p.description[lang]}</p>
-              <p class="mono project-stack">{p.stack.join(' · ')}</p>
-            </div>
-            <Icon name="arrow-up-right" class="arrow" />
-          </article>
-        </li>
-      ))
-    }
-  </ul>
-</Section>
-
-<!-- 02 CREDENTIALS -->
-<Section id="certifications" num="02" label={t('creds.label')} title={t('creds.title')}>
+<!-- 01 CREDENTIALS -->
+<Section id="certifications" num="01" label={t('creds.label')} title={t('creds.title')}>
   <ul class="list">
     {
       earned.map((c) => (
@@ -83,6 +60,29 @@ const linkedin = socials.find((s) => s.icon === 'linkedin')!;
                 {t('creds.verify')}<Icon name="arrow-up-right" size={14} class="arrow" />
               </a>
             )}
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<!-- 02 SELECTED WORK -->
+<Section id="projects" num="02" label={t('work.label')} title={t('work.title')} intro={t('work.intro')}>
+  <ul class="list">
+    {
+      projects.map((p) => (
+        <li class="reveal">
+          <article class="project-row">
+            <div class="project-id">
+              <h3 class="project-name"><a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a></h3>
+              <span class="mono project-category">{p.category[lang]}</span>
+            </div>
+            <div>
+              <p class="project-desc">{p.description[lang]}</p>
+              <p class="mono project-stack">{p.stack.join(' · ')}</p>
+            </div>
+            <Icon name="arrow-up-right" class="arrow" />
           </article>
         </li>
       ))
