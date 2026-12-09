@@ -33,9 +33,11 @@ Secrets (never committed):
 ```sh
 npx wrangler secret put TURNSTILE_SECRET   # Turnstile widget secret key
 npx wrangler secret put CONTACT_TO         # a verified Email Routing destination address
+npx wrangler secret put CONTACT_FALLBACK   # second verified address, used only if CONTACT_TO fails
 ```
 
-`contact@yasinkaratoprak.com` is an Email Routing address that forwards to the same inbox.
+`contact@yasinkaratoprak.com` is routed to this Worker's `email()` handler, which forwards to
+`CONTACT_TO` (or `CONTACT_FALLBACK` if that fails).
 
 ## Deploying
 
