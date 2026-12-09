@@ -10,7 +10,8 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "postal-mime": "^2.7.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
