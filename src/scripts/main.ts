@@ -3,7 +3,7 @@
  * everything works without it):
  *  1. marks the nav link of the section in view
  *  2. closes the mobile menu after a link is chosen, on Escape, or on outside click
- *  3. shows the "message sent" notice after the FormSubmit redirect
+ *  3. sends the contact form in place (falls back to a normal POST + redirect)
  */
 
 // 1. Active section ------------------------------------------------------------
@@ -67,9 +67,57 @@ if (menu) {
   });
 }
 
-// 3. Contact form notice -------------------------------------------------------
-if (new URLSearchParams(location.search).has('sent')) {
-  const status = document.getElementById('form-status');
-  if (status) status.hidden = false;
-  history.replaceState(null, '', location.pathname + '#contact');
+// 3. Contact form -------------------------------------------------------------
+const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+const formStatus = document.getElementById('form-status');
+
+type TurnstileApi = { reset: (el?: string | HTMLElement) => void };
+const turnstileApi = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+
+function showStatus(text: string, state: 'ok' | 'error' | 'busy') {
+  if (!formStatus) return;
+  formStatus.textContent = text;
+  formStatus.dataset.state = state;
+  formStatus.hidden = false;
+}
+
+if (form && formStatus) {
+  const msg = form.dataset;
+  const codeMessage = (code: string | null) =>
+    code === 'captcha' ? msg.msgCaptcha : code === 'invalid' || code === 'missing' ? msg.msgInvalid : msg.msgError;
+
+  // Result of the no-JS fallback redirect (?sent=1 / ?error=code).
+  const params = new URLSearchParams(location.search);
+  if (params.has('sent') || params.has('error')) {
+    if (params.has('sent')) showStatus(msg.msgSent ?? '', 'ok');
+    else showStatus(codeMessage(params.get('error')) ?? '', 'error');
+    history.replaceState(null, '', location.pathname + '#contact');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (!String(data.get('cf-turnstile-response') ?? '')) {
+      showStatus(msg.msgCaptcha ?? '', 'error');
+      return;
+    }
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    showStatus(msg.msgSending ?? '', 'busy');
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string };
+      if (res.ok && out.ok) {
+        form.reset();
+        showStatus(msg.msgSent ?? '', 'ok');
+      } else {
+        showStatus(codeMessage(out.code ?? null) ?? '', 'error');
+      }
+    } catch {
+      showStatus(msg.msgError ?? '', 'error');
+    } finally {
+      if (button) button.disabled = false;
+      turnstileApi()?.reset();
+    }
+  });
 }

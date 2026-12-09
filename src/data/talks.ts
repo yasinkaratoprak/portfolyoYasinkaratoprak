@@ -13,6 +13,17 @@ export interface Talk {
 
 export const talks: Talk[] = [
   {
+    title: { en: 'SQL Injection Workshop', tr: 'SQL Injection Atölyesi' },
+    kind: { en: 'Workshop', tr: 'Atölye' },
+    date: '2026-12',
+    organization: { en: 'HSD', tr: 'HSD' },
+    topic: {
+      en: 'Hands-on SQL injection lab with three guided challenges and a final CTF',
+      tr: 'Üç rehberli görev ve final CTF içeren uygulamalı SQL injection laboratuvarı',
+    },
+    href: 'https://blog.yasinkaratoprak.com/tr-hsd-sqli-workshop-lab-writeup/',
+  },
+  {
     title: { en: 'IDOR Workshop', tr: 'IDOR Atölyesi' },
     kind: { en: 'Workshop', tr: 'Atölye' },
     date: '2026-04',

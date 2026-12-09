@@ -483,6 +483,10 @@ textarea.input { resize: vertical; min-height: 9rem }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px }
 .form-note { color: var(--text-3); font-size: .8125rem }
 .hp { display: none }
+.form-status[data-state="error"] { border-color: var(--text-3); border-left-width: 3px }
+.contact-form button[disabled] { opacity: .6; cursor: progress }
+.cf-turnstile:empty { display: none }
+.contact-direct { margin-top: 20px; color: var(--text-3); font-size: .875rem }
 
 .elsewhere-title { color: var(--text-3); text-transform: uppercase; letter-spacing: .1em }
 .elsewhere { margin-top: 12px; border-top: 1px solid var(--border) }

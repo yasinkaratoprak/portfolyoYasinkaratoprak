@@ -4,12 +4,20 @@
   "observability": {
     "enabled": true
   },
-  // Static site: Astro builds into ./dist, which is served as-is (no Worker script).
+  // Astro builds the static site into ./dist. The Worker only runs for /api/*
+  // (contact form); every other request is served straight from the assets.
+  "main": "worker/index.js",
   "build": {
     "command": "npm run build"
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Email Routing send binding. The recipient comes from the CONTACT_TO secret
+  // and must be a verified Email Routing destination address.
+  "send_email": [{ "name": "EMAIL" }]
+  // Secrets: TURNSTILE_SECRET, CONTACT_TO  (wrangler secret put <NAME>)
 }

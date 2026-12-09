@@ -9,8 +9,11 @@ export const site = {
     tr: 'Bilgisayar Mühendisliği öğrencisi · Ofansif Güvenlik',
   } satisfies Localized,
   university: { en: 'Yaşar University', tr: 'Yaşar Üniversitesi' } satisfies Localized,
-  /** FormSubmit random endpoint — keeps the real address out of the page. */
-  contactFormAction: 'https://formsubmit.co/82017c304a7e369e3c162073ba7c5587',
+  /** Handled by worker/index.js (Turnstile check + Email Routing). */
+  contactFormAction: '/api/contact',
+  /** Public Turnstile site key for the contact form (the secret lives in the Worker). */
+  turnstileSiteKey: '0x4AAAAAAGnSssZP8ktlb8gx',
+  contactEmail: 'contact@yasinkaratoprak.com',
   blogUrl: 'https://blog.yasinkaratoprak.com',
 };
 
