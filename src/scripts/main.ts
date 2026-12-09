@@ -110,6 +110,9 @@ if (form && formStatus) {
       if (res.ok && out.ok) {
         form.reset();
         showStatus(msg.msgSent ?? '', 'ok');
+        // site-analytics hedefi (script henüz yüklenmediyse kuyruğa al)
+        const w = window as unknown as { vtrack?: (n: string) => void; __vq?: string[] };
+        if (w.vtrack) w.vtrack('İletişim formu gönderildi'); else (w.__vq ||= []).push('İletişim formu gönderildi');
       } else {
         showStatus(codeMessage(out.code ?? null) ?? '', 'error');
       }
