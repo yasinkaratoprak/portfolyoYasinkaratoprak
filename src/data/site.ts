@@ -14,7 +14,7 @@ export const site = {
   /** Public Turnstile site key for the contact form (the secret lives in the Worker). */
   turnstileSiteKey: '0x4AAAAAAGnSssZP8ktlb8gx',
   contactEmail: 'contact@yasinkaratoprak.com',
-  blogUrl: 'https://blog.yasinkaratoprak.com',
+  blogUrl: 'https://yasinkaratoprak.com/blog',
 };
 
 export interface SocialLink {
@@ -32,5 +32,5 @@ export const socials: SocialLink[] = [
     handle: 'yasin-karatoprak',
     icon: 'linkedin',
   },
-  { label: 'Blog', href: 'https://blog.yasinkaratoprak.com', handle: 'blog.yasinkaratoprak.com', icon: 'blog' },
+  { label: 'Blog', href: 'https://yasinkaratoprak.com/blog', handle: 'yasinkaratoprak.com/blog', icon: 'blog' },
 ];
