@@ -78,6 +78,8 @@ const person = {
 
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     {home && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <!-- Kendi istatistiğimiz (site-analytics Worker): çerezsiz, IP saklamaz. Panel: analytics.yasinkaratoprak.com -->
+    <script is:inline defer src="/_v/s.js" data-site="portfolyo"></script>
   </head>
 
   <body>
