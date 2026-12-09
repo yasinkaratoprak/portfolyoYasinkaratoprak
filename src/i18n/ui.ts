@@ -1,7 +1,7 @@
 import type { Lang } from './types';
 
 const en = {
-  'meta.title': 'Yasin Karatoprak — Offensive Security & Software Engineering',
+  'meta.title': 'Yasin Karatoprak — Computer Engineering & Offensive Security',
   'meta.description':
     'Computer Engineering student focused on offensive security: web application security, penetration testing, security research, and security tool development.',
   'meta.locale': 'en_US',
@@ -86,7 +86,7 @@ const en = {
 export type UIKey = keyof typeof en;
 
 const tr: Record<UIKey, string> = {
-  'meta.title': 'Yasin Karatoprak — Ofansif Güvenlik & Yazılım Mühendisliği',
+  'meta.title': 'Yasin Karatoprak — Bilgisayar Mühendisliği & Ofansif Güvenlik',
   'meta.description':
     'Ofansif güvenliğe odaklanan Bilgisayar Mühendisliği öğrencisi: web uygulama güvenliği, sızma testi, güvenlik araştırması ve güvenlik aracı geliştirme.',
   'meta.locale': 'tr_TR',
