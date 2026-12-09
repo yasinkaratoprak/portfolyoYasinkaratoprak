@@ -21,7 +21,7 @@ export const talks: Talk[] = [
       en: 'Hands-on SQL injection lab with three guided challenges and a final CTF',
       tr: 'Üç rehberli görev ve final CTF içeren uygulamalı SQL injection laboratuvarı',
     },
-    href: 'https://blog.yasinkaratoprak.com/tr-hsd-sqli-workshop-lab-writeup/',
+    href: 'https://yasinkaratoprak.com/blog/tr-hsd-sqli-workshop-lab-writeup/',
   },
   {
     title: { en: 'IDOR Workshop', tr: 'IDOR Atölyesi' },
