@@ -17,6 +17,14 @@
  *   TURNSTILE_SECRET  Turnstile widget secret key
  *   CONTACT_TO        verified Email Routing destination address (primary)
  *   CONTACT_FALLBACK  verified Email Routing destination address (backup)
+ *   NTFY_TOKEN        (optional) ntfy access token, write-only on the "site" topic
+ *   NTFY_ACCESS_ID / NTFY_ACCESS_SECRET  Cloudflare Access service token for
+ *                     ntfy.yasinkaratoprak.com (the host sits behind Access)
+ *
+ * Push notification (ntfy) is an add-on next to the mail delivery, never part
+ * of it: it runs in the background via ctx.waitUntil, swallows every error,
+ * and is skipped entirely when NTFY_TOKEN is not set. Mail delivery behaves
+ * exactly the same whether ntfy is up, down or not configured.
  */
 
 import PostalMime from 'postal-mime';
@@ -28,67 +36,80 @@ const LIMITS = { name: 100, email: 254, subject: 150, message: 5000 };
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
-      return handleContact(request, env);
+      return handleContact(request, env, ctx);
     }
     if (url.pathname.startsWith('/api/')) return new Response('Not Found', { status: 404 });
     return env.ASSETS.fetch(request);
   },
 
-  async email(message, env) {
-    // Buffer first: the raw stream can be read only once, and the re-send
-    // path below needs it after a failed forward.
-    const raw = await new Response(message.raw).arrayBuffer();
-    const errors = [];
-
+  async email(message, env, ctx) {
+    const from = message.from;
+    const subject = oneLine(message.headers.get('subject') || '(no subject)').slice(0, 150);
     try {
-      await message.forward(env.CONTACT_TO);
-      return;
+      await deliverInbound(message, env);
     } catch (err) {
-      errors.push(`forward primary: ${err?.message}`);
+      notify(env, ctx, { title: 'contact@ maili teslim EDİLEMEDİ', message: `${from}\n${subject}`, priority: 5, tags: ['warning'] });
+      throw err;
     }
-
-    let wrapped;
-    try {
-      wrapped = await rewrap(raw, message.from);
-    } catch (err) {
-      errors.push(`parse: ${err?.message}`);
-    }
-
-    const targets = [env.CONTACT_TO, env.CONTACT_FALLBACK].filter(Boolean);
-    if (wrapped) {
-      for (const to of targets) {
-        try {
-          await env.EMAIL.send({ ...wrapped, to });
-          console.log('re-sent from own domain', JSON.stringify({ fallback: to !== env.CONTACT_TO, errors }));
-          return;
-        } catch (err) {
-          errors.push(`resend ${to === env.CONTACT_TO ? 'primary' : 'fallback'}: ${err?.code} ${err?.message}`);
-        }
-      }
-    }
-
-    if (env.CONTACT_FALLBACK) {
-      try {
-        await message.forward(env.CONTACT_FALLBACK);
-        console.log('forwarded to fallback', JSON.stringify({ errors }));
-        return;
-      } catch (err) {
-        errors.push(`forward fallback: ${err?.message}`);
-      }
-    }
-
-    // Nothing worked: fail so the sending server retries / bounces instead of
-    // the mail silently disappearing.
-    console.error('contact@ delivery failed', JSON.stringify(errors));
-    throw new Error('delivery failed');
+    notify(env, ctx, { title: 'contact@ adresine mail geldi', message: `${from}\n${subject}`, tags: ['incoming_envelope'] });
   },
 };
 
-async function handleContact(request, env) {
+/** Forward an inbound contact@ message to the inbox (unchanged delivery logic). */
+async function deliverInbound(message, env) {
+  // Buffer first: the raw stream can be read only once, and the re-send
+  // path below needs it after a failed forward.
+  const raw = await new Response(message.raw).arrayBuffer();
+  const errors = [];
+
+  try {
+    await message.forward(env.CONTACT_TO);
+    return;
+  } catch (err) {
+    errors.push(`forward primary: ${err?.message}`);
+  }
+
+  let wrapped;
+  try {
+    wrapped = await rewrap(raw, message.from);
+  } catch (err) {
+    errors.push(`parse: ${err?.message}`);
+  }
+
+  const targets = [env.CONTACT_TO, env.CONTACT_FALLBACK].filter(Boolean);
+  if (wrapped) {
+    for (const to of targets) {
+      try {
+        await env.EMAIL.send({ ...wrapped, to });
+        console.log('re-sent from own domain', JSON.stringify({ fallback: to !== env.CONTACT_TO, errors }));
+        return;
+      } catch (err) {
+        errors.push(`resend ${to === env.CONTACT_TO ? 'primary' : 'fallback'}: ${err?.code} ${err?.message}`);
+      }
+    }
+  }
+
+  if (env.CONTACT_FALLBACK) {
+    try {
+      await message.forward(env.CONTACT_FALLBACK);
+      console.log('forwarded to fallback', JSON.stringify({ errors }));
+      return;
+    } catch (err) {
+      errors.push(`forward fallback: ${err?.message}`);
+    }
+  }
+
+  // Nothing worked: fail so the sending server retries / bounces instead of
+  // the mail silently disappearing.
+  console.error('contact@ delivery failed', JSON.stringify(errors));
+  throw new Error('delivery failed');
+}
+
+async function handleContact(request, env, ctx) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   let lang = 'en';
 
@@ -166,10 +187,43 @@ async function handleContact(request, env) {
       console.log('contact sent to fallback');
     } catch (err2) {
       console.error('contact send to fallback failed', err2?.code, err2?.message);
+      notify(env, ctx, { title: 'Form maili gönderilemedi', message: `${name} <${email}>\n${subject}`, priority: 5, tags: ['warning'] });
       return reply(502, 'send');
     }
   }
+  notify(env, ctx, { title: 'Siteden yeni mesaj', message: `${name} <${email}>\n${subject}`, tags: ['email'] });
   return reply(200, 'sent');
+}
+
+const NTFY_URL = 'https://ntfy.yasinkaratoprak.com';
+const NTFY_TOPIC = 'site';
+
+/**
+ * Fire-and-forget push to the phone. Never throws, never delays the response:
+ * the request runs after the response via ctx.waitUntil with a short timeout.
+ */
+function notify(env, ctx, { title, message, priority = 3, tags = [] }) {
+  if (!env.NTFY_TOKEN || !ctx?.waitUntil) return;
+  try {
+    const send = fetch(NTFY_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.NTFY_TOKEN}`,
+        'Content-Type': 'application/json',
+        ...(env.NTFY_ACCESS_ID && { 'CF-Access-Client-Id': env.NTFY_ACCESS_ID, 'CF-Access-Client-Secret': env.NTFY_ACCESS_SECRET }),
+      },
+      redirect: 'manual',
+      body: JSON.stringify({ topic: NTFY_TOPIC, title, message, priority, tags, click: 'https://mail.google.com/' }),
+      signal: AbortSignal.timeout(5000),
+    })
+      .then((res) => {
+        if (!res.ok) console.warn('ntfy notify failed', res.status);
+      })
+      .catch((err) => console.warn('ntfy notify error', err?.message));
+    ctx.waitUntil(send);
+  } catch (err) {
+    console.warn('ntfy notify error', err?.message);
+  }
 }
 
 async function verifyTurnstile(token, ip, secret) {
