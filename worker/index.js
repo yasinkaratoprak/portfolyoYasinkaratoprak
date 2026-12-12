@@ -17,7 +17,7 @@
  *   TURNSTILE_SECRET  Turnstile widget secret key
  *   CONTACT_TO        verified Email Routing destination address (primary)
  *   CONTACT_FALLBACK  verified Email Routing destination address (backup)
- *   NTFY_TOKEN        (optional) ntfy access token, write-only on the "site" topic
+ *   NTFY_TOKEN        (optional) ntfy access token, write-only on the site-… topic (NTFY_TOPIC)
  *   NTFY_ACCESS_ID / NTFY_ACCESS_SECRET  Cloudflare Access service token for
  *                     ntfy.yasinkaratoprak.com (the host sits behind Access)
  *
@@ -196,7 +196,7 @@ async function handleContact(request, env, ctx) {
 }
 
 const NTFY_URL = 'https://ntfy.yasinkaratoprak.com';
-const NTFY_TOPIC = 'site';
+const NTFY_TOPIC = 'site-0frsedxp3qxhwu';
 
 /**
  * Fire-and-forget push to the phone. Never throws, never delays the response:
