@@ -20,12 +20,12 @@ const en = {
   'hero.label': 'Computer Engineering / Offensive Security',
   'hero.statement': 'Exploring how systems work, break, and can be made more secure.',
   'hero.intro':
-    'I’m a Computer Engineering student at Yaşar University and have been working on computer security since high school. My focus is web application security and penetration testing, with a growing interest in AI/ML security. I build open-source security tools and write about what I learn.',
+    'I’m a Computer Engineering student at Yaşar University, focused on web application security and penetration testing. I’m currently looking for a red team / offensive security internship.',
   'hero.cta': 'Explore my work',
 
   'work.label': 'Selected work',
   'work.title': 'Tools and projects',
-  'work.intro': 'Open-source tools I build and maintain.',
+  'work.intro': 'Open-source tools I’ve built.',
 
 
   'creds.label': 'Credentials',
@@ -33,17 +33,17 @@ const en = {
   'creds.issued': 'Issued',
   'creds.verify': 'Verify credential',
 
-  'talks.label': 'Talks & workshops',
-  'talks.title': 'Talks and workshops',
+  'talks.label': 'Talks',
+  'talks.title': 'Talks',
 
   'about.label': 'About',
   'about.title': 'Background',
   'about.p1':
-    'I’m a Computer Engineering student at Yaşar University. I started with computer security in high school, and it has been the common thread in what I’ve learned and built since.',
+    'I started with computer security in high school, and it has been the common thread in what I’ve learned and built since. I hold the eJPT and keep practicing through labs and my own research.',
   'about.p2':
-    'My work centers on offensive security — web application security, penetration testing, and security research — and I have recently started exploring AI/ML security. I hold the eJPT and keep building deeper expertise through labs, research, and practice.',
+    'I enjoy building the tools I need for testing. Harpoon, a web pentesting proxy, and CsrfPoCEngine, a Burp Suite extension, both came out of that, and I publish them as open source. I also write about what I learn on my blog.',
   'about.p3':
-    'I also write software. I enjoy building tools that make security testing more precise, publish them as open source, and write about what I learn along the way.',
+    'I’m looking for a red team or offensive security internship where I can work on real assessments and learn from experienced testers. I have also recently started exploring AI/ML security.',
   'about.uni': 'University',
   'about.uniValue': 'Yaşar University — Computer Engineering',
   'about.focus': 'Focus',
@@ -55,7 +55,7 @@ const en = {
   'contact.label': 'Contact',
   'contact.title': 'Get in touch',
   'contact.intro':
-    'Questions, collaboration ideas, or anything security-related — send a message and I’ll get back to you.',
+    'Questions, collaboration ideas, or anything security-related — send a message and I’ll get back to you. I’m currently open to red team / offensive security internships.',
   'contact.elsewhere': 'Elsewhere',
   'form.name': 'Name',
   'form.namePh': 'Your name',
@@ -105,42 +105,42 @@ const tr: Record<UIKey, string> = {
   'hero.label': 'Bilgisayar Mühendisliği / Ofansif Güvenlik',
   'hero.statement': 'Sistemlerin nasıl çalıştığını, nasıl kırıldığını ve nasıl daha güvenli hâle getirilebileceğini keşfediyorum.',
   'hero.intro':
-    'Yaşar Üniversitesi’nde Bilgisayar Mühendisliği öğrencisiyim ve lise yıllarımdan beri bilgisayar güvenliğiyle uğraşıyorum. Odağım web uygulama güvenliği ve sızma testi; AI/ML güvenliğine de giderek daha çok ilgi duyuyorum. Açık kaynak güvenlik araçları geliştiriyor, öğrendiklerimi yazıya döküyorum.',
+    'Yaşar Üniversitesi’nde Bilgisayar Mühendisliği öğrencisiyim; odağım web uygulama güvenliği ve sızma testi. Şu anda red team / ofansif güvenlik alanında staj arıyorum.',
   'hero.cta': 'Çalışmalarıma göz at',
 
   'work.label': 'Seçili işler',
   'work.title': 'Araçlar ve projeler',
-  'work.intro': 'Geliştirdiğim ve sürdürdüğüm açık kaynak araçlar.',
+  'work.intro': 'Geliştirdiğim açık kaynak araçlar.',
 
 
   'creds.label': 'Sertifikalar',
   'creds.title': 'Sertifikalar',
-  'creds.issued': 'Veriliş',
+  'creds.issued': 'Alınma tarihi',
   'creds.verify': 'Sertifikayı doğrula',
 
-  'talks.label': 'Sunumlar & atölyeler',
-  'talks.title': 'Sunumlar ve atölyeler',
+  'talks.label': 'Sunumlar',
+  'talks.title': 'Sunumlar',
 
   'about.label': 'Hakkımda',
-  'about.title': 'Özgeçmiş',
+  'about.title': 'Kısaca ben',
   'about.p1':
-    'Yaşar Üniversitesi’nde Bilgisayar Mühendisliği öğrencisiyim. Bilgisayar güvenliğine lise yıllarımda başladım; o günden beri öğrendiğim ve geliştirdiğim her şeyin ortak noktası bu oldu.',
+    'Bilgisayar güvenliğine lise yıllarımda başladım; o günden beri öğrendiğim ve geliştirdiğim her şeyin ortak noktası bu oldu. eJPT sertifikam var; lablar ve kendi araştırmalarımla pratik yapmaya devam ediyorum.',
   'about.p2':
-    'Çalışmalarımın merkezinde ofansif güvenlik var — web uygulama güvenliği, sızma testi ve güvenlik araştırması — son dönemde AI/ML güvenliğini de keşfetmeye başladım. eJPT sertifikam var; lablar, araştırma ve pratikle uzmanlığımı derinleştirmeye devam ediyorum.',
+    'Test ederken ihtiyaç duyduğum araçları kendim yazmayı seviyorum. Web pentest proxy’si Harpoon ve Burp Suite eklentisi CsrfPoCEngine bu şekilde ortaya çıktı; ikisini de açık kaynak olarak yayımlıyorum. Öğrendiklerimi de blogumda yazıya döküyorum.',
   'about.p3':
-    'Aynı zamanda yazılım geliştiriyorum. Güvenlik testlerini daha isabetli hâle getiren araçlar yazmayı seviyorum; bunları açık kaynak olarak yayımlıyor ve öğrendiklerimi yazıya döküyorum.',
+    'Gerçek testlerde çalışabileceğim ve deneyimli pentester’lardan öğrenebileceğim bir red team / ofansif güvenlik stajı arıyorum. Son dönemde AI/ML güvenliğini de keşfetmeye başladım.',
   'about.uni': 'Üniversite',
   'about.uniValue': 'Yaşar Üniversitesi — Bilgisayar Mühendisliği',
   'about.focus': 'Odak',
   'about.focusValue': 'Web uygulama güvenliği · Sızma testi',
-  'about.interests': 'İlgi alanları',
+  'about.interests': 'Ayrıca ilgilendiğim',
   'about.interestsValue': 'AI/ML güvenliği',
   'about.creds': 'Sertifika',
 
   'contact.label': 'İletişim',
   'contact.title': 'İletişime geçin',
   'contact.intro':
-    'Sorularınız, iş birliği fikirleriniz veya güvenlikle ilgili her konu için mesaj gönderebilirsiniz; en kısa sürede dönüş yaparım.',
+    'Sorularınız, iş birliği fikirleriniz veya güvenlikle ilgili her konu için mesaj gönderebilirsiniz; en kısa sürede dönüş yaparım. Şu anda red team / ofansif güvenlik stajlarına açığım.',
   'contact.elsewhere': 'Diğer kanallar',
   'form.name': 'İsim',
   'form.namePh': 'Adınız Soyadınız',
