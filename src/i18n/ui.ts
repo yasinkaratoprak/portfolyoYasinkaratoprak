@@ -20,7 +20,7 @@ const en = {
   'hero.label': 'Computer Engineering / Offensive Security',
   'hero.statement': 'Exploring how systems work, break, and can be made more secure.',
   'hero.intro':
-    'I’m a Computer Engineering student at Yaşar University and have been working on computer security since high school. My focus is web application security and penetration testing, with a growing interest in network and AI security. I build open-source security tools and write about what I learn.',
+    'I’m a Computer Engineering student at Yaşar University and have been working on computer security since high school. My focus is web application security and penetration testing, with a growing interest in AI security. I build open-source security tools and write about what I learn.',
   'hero.cta': 'Explore my work',
 
   'work.label': 'Selected work',
@@ -41,7 +41,7 @@ const en = {
   'about.p1':
     'I’m a Computer Engineering student at Yaşar University. I started with computer security in high school, and it has been the common thread in what I’ve learned and built since.',
   'about.p2':
-    'My work centers on offensive security — web application security, penetration testing, and security research — and I also follow network and AI security closely. I hold the eJPT and keep building deeper expertise through labs, research, and practice.',
+    'My work centers on offensive security — web application security, penetration testing, and security research — and I also follow AI security closely. I hold the eJPT and keep building deeper expertise through labs, research, and practice.',
   'about.p3':
     'I also write software. I enjoy building tools that make security testing more precise, publish them as open source, and write about what I learn along the way.',
   'about.uni': 'University',
@@ -49,7 +49,7 @@ const en = {
   'about.focus': 'Focus',
   'about.focusValue': 'Web application security · Penetration testing',
   'about.interests': 'Also interested in',
-  'about.interestsValue': 'Network security · AI security',
+  'about.interestsValue': 'AI security',
   'about.creds': 'Certification',
 
   'contact.label': 'Contact',
@@ -105,7 +105,7 @@ const tr: Record<UIKey, string> = {
   'hero.label': 'Bilgisayar Mühendisliği / Ofansif Güvenlik',
   'hero.statement': 'Sistemlerin nasıl çalıştığını, nasıl kırıldığını ve nasıl daha güvenli hâle getirilebileceğini keşfediyorum.',
   'hero.intro':
-    'Yaşar Üniversitesi’nde Bilgisayar Mühendisliği öğrencisiyim ve lise yıllarımdan beri bilgisayar güvenliğiyle uğraşıyorum. Odağım web uygulama güvenliği ve sızma testi; ağ ve yapay zeka güvenliğine de giderek daha çok ilgi duyuyorum. Açık kaynak güvenlik araçları geliştiriyor, öğrendiklerimi yazıya döküyorum.',
+    'Yaşar Üniversitesi’nde Bilgisayar Mühendisliği öğrencisiyim ve lise yıllarımdan beri bilgisayar güvenliğiyle uğraşıyorum. Odağım web uygulama güvenliği ve sızma testi; yapay zeka güvenliğine de giderek daha çok ilgi duyuyorum. Açık kaynak güvenlik araçları geliştiriyor, öğrendiklerimi yazıya döküyorum.',
   'hero.cta': 'Çalışmalarıma göz at',
 
   'work.label': 'Seçili işler',
@@ -126,7 +126,7 @@ const tr: Record<UIKey, string> = {
   'about.p1':
     'Yaşar Üniversitesi’nde Bilgisayar Mühendisliği öğrencisiyim. Bilgisayar güvenliğine lise yıllarımda başladım; o günden beri öğrendiğim ve geliştirdiğim her şeyin ortak noktası bu oldu.',
   'about.p2':
-    'Çalışmalarımın merkezinde ofansif güvenlik var — web uygulama güvenliği, sızma testi ve güvenlik araştırması — ağ ve yapay zeka güvenliğini de yakından takip ediyorum. eJPT sertifikam var; lablar, araştırma ve pratikle uzmanlığımı derinleştirmeye devam ediyorum.',
+    'Çalışmalarımın merkezinde ofansif güvenlik var — web uygulama güvenliği, sızma testi ve güvenlik araştırması — yapay zeka güvenliğini de yakından takip ediyorum. eJPT sertifikam var; lablar, araştırma ve pratikle uzmanlığımı derinleştirmeye devam ediyorum.',
   'about.p3':
     'Aynı zamanda yazılım geliştiriyorum. Güvenlik testlerini daha isabetli hâle getiren araçlar yazmayı seviyorum; bunları açık kaynak olarak yayımlıyor ve öğrendiklerimi yazıya döküyorum.',
   'about.uni': 'Üniversite',
@@ -134,7 +134,7 @@ const tr: Record<UIKey, string> = {
   'about.focus': 'Odak',
   'about.focusValue': 'Web uygulama güvenliği · Sızma testi',
   'about.interests': 'İlgi alanları',
-  'about.interestsValue': 'Ağ güvenliği · Yapay zeka güvenliği',
+  'about.interestsValue': 'Yapay zeka güvenliği',
   'about.creds': 'Sertifika',
 
   'contact.label': 'İletişim',
